@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guile Hoot Demo — Lisp でフロントエンド</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- reflect.js はグローバルに `Scheme` を定義する（ES module ではない） -->
+    <script src="reflect.js"></script>
+    <script src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>🐔 Guile Hoot でフロントエンド</h1>
+      <p class="lead">
+        このページの動作ロジックはすべて <strong>Scheme (Lisp)</strong> で書かれ、
+        WebAssembly にコンパイルされて動いています。<code>src/main.scm</code> が本体です。
+      </p>
+
+      <p id="wasm-error" class="error" hidden>
+        Wasm GC / tail-call 対応のブラウザが必要です。Firefox 121+ または Chrome 119+ をご利用ください。
+      </p>
+
+      <section class="card">
+        <h2>デモ 1 · カウンター</h2>
+        <div class="counter">
+          <button id="dec" aria-label="減らす">−</button>
+          <span id="counter-value">0</span>
+          <button id="inc" aria-label="増やす">＋</button>
+        </div>
+        <button id="reset" class="ghost">リセット</button>
+      </section>
+
+      <section class="card">
+        <h2>デモ 2 · メモ</h2>
+        <div class="note-form">
+          <input id="note-input" type="text" placeholder="やることを入力…" />
+          <button id="add-note">追加</button>
+        </div>
+        <ul id="note-list"></ul>
+      </section>
+    </main>
+  </body>
+</html>

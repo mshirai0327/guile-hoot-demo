@@ -1,0 +1,5 @@
+# ビルド生成物 / Hoot からコピーしてくるランタイム（リポジトリには含めない）
+public/main.wasm
+public/reflect.js
+public/reflect.wasm
+public/wtf8.wasm
